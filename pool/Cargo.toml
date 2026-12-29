@@ -1,0 +1,54 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/*",
+]
+# Untracked WIP directories under crates/ that have no root Cargo.toml yet.
+# Excluded so the crates/* glob can load the workspace; harmless on CI where
+# these paths do not exist.
+exclude = [
+    "crates/bedrock-forge",
+    "crates/bedrock-noise",
+    "crates/forge-sidecar",
+    # Patched dependency, not a member (see vendor/reed-solomon-erasure/SOVRIGHT-PATCH.md).
+    "vendor/reed-solomon-erasure",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/sovright/mining-infra"
+# Nothing here is published to crates.io. Also lets cargo-deny accept
+# path dependencies without version requirements.
+publish = false
+
+[workspace.dependencies]
+tokio = { version = "1.35", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+hex = "0.4"
+blake2b_simd = "1.0"
+byteorder = "1.5"
+# Retain the existing CPU solver and the compatibility-test oracle.
+equihash = "0.3"
+# Verification-only optimization, shared with deployed Zakura 1.5.1.
+equihash-verifier = { package = "zakura-equihash", version = "=2.1.0" }
+sha2 = "0.10"
+# Zcash transaction parsing + ZIP-244 txid/auth-digest (for short_id-ing block
+# transactions the tx cache missed). `circuits`/`multicore` (halo2 proving) are
+# not needed -- we only parse and hash, never verify proofs.
+# NU7 branch ID support is first published in these prereleases. Exact pins
+# prevent an unrelated prerelease update from changing the qualified parser.
+zcash_encoding = { version = "=0.5.0", default-features = false, features = ["std"] }
+zcash_primitives = { version = "=0.31.0", default-features = false, features = ["std"] }
+zcash_protocol = { version = "=0.11.0", default-features = false }
+
+# reed-solomon-erasure 6.0.0 is unreleased upstream since 2022 and pins
+# lru 0.7 (RUSTSEC-2026-0253). Same version, patched dependencies.
+# See vendor/reed-solomon-erasure/SOVRIGHT-PATCH.md.
+[patch.crates-io]
+reed-solomon-erasure = { path = "vendor/reed-solomon-erasure" }

@@ -1,0 +1,16 @@
+[network]
+network = "Mainnet"
+listen_addr = "0.0.0.0:8233"
+peerset_initial_target_size = 25
+
+[state]
+cache_dir = "/home/YOUR PATH/zcash"
+ephemeral = false
+storage_mode = "pruned"
+
+[rpc]
+listen_addr = "127.0.0.1:8232"
+enable_cookie_auth = false
+
+[mining]
+miner_address = "t1YourMinerAddressHere"

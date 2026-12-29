@@ -1,0 +1,42 @@
+# Zcash Pool Configuration - Solo Mining with 2% Donation Fee
+# Copy this file to pool.toml and adjust values as needed.
+#
+# Solo mining mode: each miner works independently and keeps the full block
+# reward minus the donation fee. There is no PPS/PPLNS share splitting.
+
+[server]
+listen_addr = "0.0.0.0:3333"
+jd_listen_addr = "0.0.0.0:3334"
+
+[zebra]
+url = "http://127.0.0.1:8232"
+# Note: This is your Zakura node's RPC endpoint (zakurad.toml listen_addr = 127.0.0.1:8232)
+
+[mining]
+# Solo mining: each miner gets their own template, no share pooling
+solo_mining = true
+initial_difficulty = 1.0
+target_shares_per_minute = 5.0
+nonce_1_len = 4
+template_poll_ms = 1000
+
+[payout]
+# 2% donation fee - goes to donation_address below
+donation_fee_percent = 2.0
+donation_address = "t1dgCCXSRDYcLJNKXcHQxhGYRqySkTUSok1"
+# Solo mining: miner keeps 100% minus the 2% donation fee.
+# No pool_address needed — rewards go directly to the miner.
+
+[security]
+noise_enabled = false
+warn_plain_mode = true
+
+[jd]
+enabled = true
+full_template_enabled = false
+full_template_validation = "Standard"
+token_lifetime_secs = 300
+
+[logging]
+level = "info"
+format = "json"

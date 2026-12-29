@@ -1,0 +1,51 @@
+[package]
+name = "zcash-pool-server"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Stratum V2 pool server for Zcash Equihash mining"
+
+[dependencies]
+tokio = { workspace = true, features = ["full"] }
+thiserror.workspace = true
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+hyper = { version = "0.14", features = ["server", "tcp", "http1"] }
+rustc-hash = "2.0"
+
+# Local dependencies
+zcash-template-provider = { path = "../zcash-template-provider" }
+zcash-mining-protocol = { path = "../zcash-mining-protocol" }
+zcash-equihash-validator = { path = "../zcash-equihash-validator" }
+zcash-pool-common = { path = "../zcash-pool-common" }
+zcash-jd-server = { path = "../zcash-jd-server" }
+sovright-noise = { path = "../sovright-noise" }
+sovright-telemetry = { path = "../sovright-telemetry" }
+sovright-relay = { path = "../sovright-relay", optional = true }
+byteorder.workspace = true
+hex.workspace = true
+rand = "0.8"
+sha2.workspace = true
+
+[features]
+default = ["relay"]
+relay = ["dep:sovright-relay"]
+
+[dev-dependencies]
+# Parse real-chain fixture transaction IDs even when testing without relay support.
+sovright-relay = { path = "../sovright-relay" }
+zcash-pool-common = { path = "../zcash-pool-common", features = ["test-support"] }
+tokio = { workspace = true, features = ["test-util", "macros", "rt-multi-thread"] }
+tracing-subscriber.workspace = true
+zcash-template-provider = { path = "../zcash-template-provider", features = ["test-support"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "share_bench"
+harness = false
+
+[[bench]]
+name = "payout_bench"
+harness = false

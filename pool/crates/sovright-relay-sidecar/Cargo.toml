@@ -1,0 +1,39 @@
+[package]
+name = "sovright-relay-sidecar"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Relay sidecar for Stratum V1 mining pools (part of the Sovright network)"
+
+[[bin]]
+name = "relay-sidecar"
+path = "src/main.rs"
+
+[lib]
+name = "sovright_relay_sidecar"
+path = "src/lib.rs"
+
+[dependencies]
+sovright-relay = { path = "../sovright-relay" }
+zcash-pool-common = { path = "../zcash-pool-common" }
+zcash-equihash-validator = { path = "../zcash-equihash-validator" }
+tokio = { workspace = true, features = ["full"] }
+clap = { version = "4", features = ["derive"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+hex = { workspace = true }
+sha2 = { workspace = true }
+toml = "0.8"
+
+# Zebra RPC client
+jsonrpsee = { version = "0.24", features = ["http-client"] }
+
+[dev-dependencies]
+sovright-relay = { path = "../sovright-relay", features = ["test-support"] }
+zcash-pool-common = { path = "../zcash-pool-common", features = ["test-support"] }
+# Local JSON-RPC server standing in for Zebra in the gate tests.
+jsonrpsee = { version = "0.24", features = ["server"] }
+tempfile = "3"

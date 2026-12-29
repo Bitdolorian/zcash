@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="180" fill="none" viewBox="0 0 560 180">
+  <!-- Sovright Relay Sidecar wordmark (placeholder — replace with official brand artwork) -->
+  <text x="20" y="78"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="64" font-weight="700" letter-spacing="-1.5"
+        fill="#0A2D4D">Sov<tspan fill="#205CAA">right</tspan></text>
+  <text x="22" y="128"
+        font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+        font-size="30" font-weight="600" letter-spacing="6"
+        fill="#4B4C4C">RELAY SIDECAR</text>
+</svg>

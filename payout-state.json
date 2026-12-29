@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "miners": {
+    "t1YourMinerAddressHere.Yeshua_is_King": {
+      "total_shares": 0,
+      "total_difficulty": 0.0,
+      "settled_total_shares": 0,
+      "settled_total_difficulty": 0.0,
+      "last_share_unix_ms": null,
+      "settled_at_unix_ms": null,
+      "settlement_ref": null
+    }
+  }
+}
