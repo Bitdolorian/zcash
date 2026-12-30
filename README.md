@@ -4,8 +4,6 @@
 
 # Zcash Solo Mining Pool
 
----
-
 - A Stratum V2 mining pool for Zcash built on the Zakura node. Miners work independently and keep their full block reward minus a 2 percent donation fee to the dev.
 
 ---
