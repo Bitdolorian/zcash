@@ -1,7 +1,6 @@
 <p align="center">
   <img src="assets/zcash.jpg" width="700" alt="CKPool-DigiByte Stack">
 </p>
----
 
 # Zcash Solo Mining Pool
 
@@ -19,7 +18,7 @@
 
 - Clone this repository, then run:
 
--bash install.sh
+- bash install.sh
 
 The installer will detect your user, ask for your Zcash transparent address, install pm2 Rust and PostgreSQL if missing, build the pool server, download the latest Zakura binary, configure all paths, and start every service with pm2.
 
